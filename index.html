@@ -60,6 +60,14 @@ footer{padding:6px 0!important;font-size:7pt!important}
 .job,.card,.stat,.contact-item{break-inside:avoid!important;page-break-inside:avoid!important}
 }
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#102b49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CV">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg">
+<link rel="apple-touch-icon" href="./app-icon.svg">
 </head>
 <body>
 <header><div class="container nav">
@@ -148,6 +156,40 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){links.class
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
 document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+<script>
+(() => {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(error => console.warn("PWA service worker:", error)));
+  }
+  let installPrompt = null;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Install CV";
+  button.setAttribute("aria-label", "Install CV app");
+  button.style.cssText = "position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9999;border:0;border-radius:999px;padding:12px 18px;background:#8fe0e4;color:#10202d;font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0004;cursor:pointer;display:none";
+  document.body.appendChild(button);
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+  button.style.display = "block";
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    button.style.display = "block";
+  });
+  button.addEventListener("click", async () => {
+    if (!installPrompt) {
+      alert("To install CV: open your browser menu and choose 'Install app' or 'Add to Home screen'.");
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    button.style.display = "none";
+  });
+  window.addEventListener("appinstalled", () => { button.style.display = "none"; installPrompt = null; });
+})();
 </script>
 </body>
 </html>
