@@ -26,6 +26,39 @@ footer{padding:28px 0 42px;color:var(--muted);text-align:center;font-size:.88rem
 @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.avatar{grid-row:1;width:150px;height:150px;font-size:3.2rem;margin:auto}.hero p{margin:auto}.hero-actions{justify-content:center}.timeline{grid-template-columns:1fr}.stats{margin-bottom:46px}.section-title{display:block}.section-title p{margin-top:10px}}
 @media(max-width:680px){.navlinks{display:none;position:absolute;top:64px;left:20px;right:20px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:4px}.navlinks.open{display:flex}.navlinks a{padding:8px}.menu{display:inline-block}.nav{height:64px}.grid2,.contact-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat b{font-size:1.35rem}.stat span{font-size:.75rem}.container{width:min(100% - 28px,1120px)}.hero{padding:28px 20px;border-radius:20px}}
 @media print{@page{size:A4;margin:13mm}body{background:#fff!important;color:#14283d!important;font-size:10pt}.container{width:100%}header,.hero-actions,.theme,.menu{display:none!important}.hero{margin:0 0 12px;padding:22px;background:#102b49!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;grid-template-columns:1fr auto;break-inside:avoid}.hero h1{font-size:32pt}.avatar{width:115px;height:115px;font-size:2.5rem}.stats{margin:10px 0 24px;gap:8px}.stat,.card,.job{box-shadow:none;break-inside:avoid}.stat{padding:10px}.stat b{font-size:18pt}section{margin-bottom:18px}.section-title{margin-bottom:10px}.section-title h2{font-size:19pt}.card{padding:14px}.timeline{grid-template-columns:1fr;gap:8px}.timeline-list{gap:7px}.job{padding:10px 12px}.job p,.job li{font-size:8.5pt}.grid2{gap:8px}.contact-item{padding:9px}footer{padding:12px}}
+
+@media print{
+@page{size:A4 portrait;margin:8mm}
+html,body{font-size:9pt!important;line-height:1.32!important}
+.container{width:100%!important;max-width:none!important}
+.hero{margin:0 0 7px!important;padding:13px 16px!important;gap:14px!important;border-radius:10px!important;grid-template-columns:1fr auto!important}
+.hero h1{font-size:27pt!important;margin:5px 0!important}
+.hero h2{font-size:12pt!important;margin:0 0 5px!important}
+.hero p{font-size:8.4pt!important;line-height:1.3!important}
+.eyebrow{font-size:7pt!important}
+.avatar{width:88px!important;height:88px!important;border-width:4px!important}
+.stats{margin:6px 0 12px!important;gap:6px!important}
+.stat{padding:7px 9px!important;border-radius:8px!important}
+.stat b{font-size:14pt!important}.stat span{font-size:7.5pt!important}
+section{margin:0 0 10px!important}
+.section-title{margin:0 0 6px!important}
+.section-title small{font-size:6.5pt!important}
+.section-title h2{font-size:15pt!important;margin-top:2px!important}
+.section-title p{font-size:7.5pt!important;line-height:1.25!important}
+.card{padding:9px!important;border-radius:9px!important}
+.timeline{grid-template-columns:155px 1fr!important;gap:8px!important}
+.timeline-list{gap:5px!important}
+.job{padding:6px 8px!important;border-radius:7px!important;border-left-width:3px!important}
+.job .date{font-size:6.7pt!important}.job h3{font-size:9pt!important;margin:2px 0 0!important}.job .place{font-size:7.2pt!important}
+.job p,.job ul,.job li{font-size:7.2pt!important;line-height:1.25!important}
+.job p,.job ul{margin-top:3px!important}.job ul{padding-left:14px!important}.job li{margin:1px 0!important}
+.grid2{gap:7px!important}.check{padding:5px 0!important;font-size:7.7pt!important}.tick{width:18px!important;height:18px!important;flex-basis:18px!important}
+.language{padding:5px 0!important;font-size:7.7pt!important}.level{font-size:7pt!important}
+.chips{gap:5px!important}.chip{padding:4px 7px!important;font-size:7.2pt!important}
+.contact-grid{gap:6px!important}.contact-item{padding:7px!important}.contact-item small{font-size:6pt!important}.contact-item b{font-size:7.5pt!important}
+footer{padding:6px 0!important;font-size:7pt!important}
+.job,.card,.stat,.contact-item{break-inside:avoid!important;page-break-inside:avoid!important}
+}
 </style>
 </head>
 <body>
@@ -43,7 +76,7 @@ footer{padding:28px 0 42px;color:var(--muted);text-align:center;font-size:.88rem
 <div>
 <div class="eyebrow">Security · Operations · Field Services</div>
 <h1>Monowar<br>Hossain</h1>
-<h2>Security &amp; Operations Professional · Dubai, UAE</h2>
+<h2>Security &amp; Operation Specialist · Dubai, UAE</h2>
 <p>Experienced operations and security professional with a career spanning the UAE and Jordan, including continuous employment with G4S Secure Solutions since 2011 and assignments across major client environments.</p>
 <div class="hero-actions"><a class="btn primary" href="#contact">Contact Monowar</a><button class="btn outline" id="pdfBtn" type="button">Print/PDF</button></div>
 </div>
@@ -110,6 +143,8 @@ const root=document.documentElement;
 document.getElementById('themeBtn').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'});
 const menu=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
 menu.addEventListener('click',()=>links.classList.toggle('open'));
+document.addEventListener('click',event=>{if(!links.contains(event.target)&&!menu.contains(event.target)){links.classList.remove('open')}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){links.classList.remove('open')}});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
 document.getElementById('year').textContent=new Date().getFullYear();
