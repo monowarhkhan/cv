@@ -1,374 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monowar Hossain - Professional CV & Cover Letter</title>
-    <style>
-        :root {
-            --bg-color: #eef2f5;
-            --container-bg: #ffffff;
-            --sidebar-bg: #f4f6f9;
-            --text-color: #333333;
-            --text-muted: #555555;
-            --primary-color: #0f4c81;
-            --border-color: #dcdcdc;
-            --accent-bg: #e9ecef;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #121820;
-            --container-bg: #1e2530;
-            --sidebar-bg: #161c23;
-            --text-color: #e0e6ed;
-            --text-muted: #b0bec5;
-            --primary-color: #4da3ff;
-            --border-color: #2c3848;
-            --accent-bg: #273244;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .page-controls {
-            max-width: 900px;
-            margin: 0 auto 15px auto;
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .btn {
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: opacity 0.2s;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--container-bg);
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            overflow: hidden;
-            transition: background-color 0.3s ease;
-        }
-
-        /* Sidebar Styling */
-        aside {
-            background-color: var(--sidebar-bg);
-            padding: 30px 20px;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .profile-photo {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center top;
-            margin: 0 auto 10px auto;
-            display: block;
-            border: 3px solid var(--primary-color);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        aside h3 {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-
-        aside p, aside ul {
-            font-size: 13px;
-            margin: 0 0 10px 0;
-            color: var(--text-muted);
-        }
-
-        aside ul {
-            padding-left: 15px;
-        }
-
-        aside li {
-            margin-bottom: 4px;
-        }
-
-        /* Main Content Styling */
-        main {
-            padding: 30px;
-        }
-
-        header {
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 15px;
-        }
-
-        header h1 {
-            margin: 0;
-            color: var(--primary-color);
-            font-size: 26px;
-        }
-
-        header h2 {
-            margin: 5px 0 0 0;
-            font-size: 15px;
-            color: var(--text-muted);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        section {
-            margin-bottom: 25px;
-        }
-
-        h4 {
-            font-size: 15px;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 4px;
-            margin-bottom: 12px;
-        }
-
-        .job {
-            margin-bottom: 18px;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-            padding: 8px;
-            border-radius: 6px;
-        }
-
-        .job:hover {
-            background-color: var(--accent-bg);
-            transform: translateX(4px);
-        }
-
-        .job-title {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .company-date {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-            font-style: italic;
-        }
-
-        main ul {
-            margin: 5px 0 0 0;
-            padding-left: 18px;
-            font-size: 13px;
-        }
-
-        main li {
-            margin-bottom: 4px;
-            color: var(--text-muted);
-        }
-
-        .cover-letter-box {
-            background-color: var(--accent-bg);
-            padding: 20px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .cover-letter-box p {
-            margin-bottom: 10px;
-        }
-
-        /* Print formatting */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                padding: 0;
-            }
-            .page-controls {
-                display: none;
-            }
-            .container {
-                box-shadow: none !important;
-                border-radius: 0;
-                background-color: #ffffff !important;
-            }
-            aside {
-                background-color: #f4f6f9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .job:hover {
-                background-color: transparent;
-                transform: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Professional portfolio of Monowar Hossain, security and operations professional based in Dubai, UAE.">
+<title>Monowar Hossain | Professional Portfolio</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#14283d;--muted:#607286;--navy:#102b49;--blue:#167d9a;--line:#dce5ed;--soft:#eaf3f7;--shadow:0 18px 48px rgba(17,43,69,.09)}
+[data-theme="dark"]{--bg:#091521;--surface:#102235;--ink:#edf4f8;--muted:#a8bac8;--navy:#dcecf7;--blue:#67c4d5;--line:#294154;--soft:#173246;--shadow:0 18px 48px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}a{color:inherit}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.04em;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:650}.navlinks a:hover{color:var(--blue)}button,.btn{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.theme{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.menu{display:none;background:var(--soft);color:var(--ink)}
+.hero{margin:34px auto 26px;padding:clamp(28px,5vw,58px);border-radius:28px;background:linear-gradient(120deg,#102b49,#155c78);color:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;align-items:center;gap:36px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:800;color:#9ce0e8}.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0}.hero h2{font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:550;margin:0 0 12px;color:#d8edf3}.hero p{max-width:680px;color:#d3e3eb;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.primary{background:#8fe0e4;color:#08273b}.outline{border:1px solid #ffffff70;color:#fff;background:#ffffff12}
+.avatar{width:210px;height:210px;border-radius:50%;object-fit:cover;object-position:center 30%;border:8px solid #ffffff30;box-shadow:0 18px 45px #061b2c66;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px auto 64px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}.stat b{display:block;font-size:1.8rem;color:var(--blue);line-height:1.2}.stat span{font-size:.86rem;color:var(--muted);font-weight:650}
+section{margin:0 auto 26px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 22px}.section-title small{color:var(--blue);font-weight:850;letter-spacing:.17em;text-transform:uppercase}.section-title h2{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.1;margin:5px 0 0;color:var(--navy);letter-spacing:-.04em}.section-title p{margin:0;color:var(--muted);max-width:460px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:var(--shadow)}.timeline{display:grid;grid-template-columns:260px 1fr;gap:22px}.intro{color:var(--muted)}.timeline-list{display:grid;gap:14px}.job{padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;background:var(--surface)}.job .date{font-size:.78rem;color:var(--blue);font-weight:850;letter-spacing:.08em;text-transform:uppercase}.job h3{margin:5px 0 0;font-size:1.15rem}.job .place{color:var(--muted);font-size:.92rem;font-weight:650}.job p{color:var(--muted);margin:10px 0 0}.job ul{color:var(--muted);padding-left:20px;margin:10px 0 0}.job li{margin:4px 0}.employer{background:var(--soft);border-left-color:#b58b46}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:9px 13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:650}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.tick{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:900}
+.language{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.language:last-child{border:0}.level{color:var(--muted);font-size:.88rem}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.contact-item{padding:17px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--surface);overflow-wrap:anywhere}.contact-item small{display:block;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.1em}.contact-item b{color:var(--blue)}
+footer{padding:28px 0 42px;color:var(--muted);text-align:center;font-size:.88rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.avatar{grid-row:1;width:150px;height:150px;font-size:3.2rem;margin:auto}.hero p{margin:auto}.hero-actions{justify-content:center}.timeline{grid-template-columns:1fr}.stats{margin-bottom:46px}.section-title{display:block}.section-title p{margin-top:10px}}
+@media(max-width:680px){.navlinks{display:none;position:absolute;top:64px;left:20px;right:20px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:4px}.navlinks.open{display:flex}.navlinks a{padding:8px}.menu{display:inline-block}.nav{height:64px}.grid2,.contact-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat b{font-size:1.35rem}.stat span{font-size:.75rem}.container{width:min(100% - 28px,1120px)}.hero{padding:28px 20px;border-radius:20px}}
+@media print{@page{size:A4;margin:13mm}body{background:#fff!important;color:#14283d!important;font-size:10pt}.container{width:100%}header,.hero-actions,.theme,.menu{display:none!important}.hero{margin:0 0 12px;padding:22px;background:#102b49!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;grid-template-columns:1fr auto;break-inside:avoid}.hero h1{font-size:32pt}.avatar{width:115px;height:115px;font-size:2.5rem}.stats{margin:10px 0 24px;gap:8px}.stat,.card,.job{box-shadow:none;break-inside:avoid}.stat{padding:10px}.stat b{font-size:18pt}section{margin-bottom:18px}.section-title{margin-bottom:10px}.section-title h2{font-size:19pt}.card{padding:14px}.timeline{grid-template-columns:1fr;gap:8px}.timeline-list{gap:7px}.job{padding:10px 12px}.job p,.job li{font-size:8.5pt}.grid2{gap:8px}.contact-item{padding:9px}footer{padding:12px}}
+</style>
 </head>
-<body data-theme="light">
-
-    <!-- Control Buttons -->
-    <div class="page-controls">
-        <button class="btn" onclick="toggleTheme()">🌓 Dark / Light</button>
-        <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
-    </div>
-
-    <div class="container">
-        <!-- SIDEBAR -->
-        <aside>
-            <img src="https://lh3.googleusercontent.com/d/1NkuHRzlArMCanYleD6vzMzXbfXfkTInJ" alt="Monowar Hossain" class="profile-photo">
-            
-            <div class="sidebar-section">
-                <h3>Contact</h3>
-                <p><strong>Email:</strong><br> hmonowar668@gmail.com</p>
-                <p><strong>Location:</strong><br> Dubai, UAE</p>
-                <p><strong>Nationality:</strong><br> Bangladeshi</p>
-            </div>
-
-            <div class="sidebar-section">
-                <h3>Languages (CEFR)</h3>
-                <p><strong>Bengali:</strong> Mother Tongue</p>
-                <p><strong>English:</strong> Spoken B2, Written B2</p>
-                <p><strong>Arabic:</strong> Spoken B1, Written A2</p>
-                <p><strong>Hindi:</strong> Spoken C1, Written A1</p>
-                <p><strong>Urdu:</strong> Spoken C1, Written A1</p>
-            </div>
-
-            <div class="sidebar-section">
-                <h3>Certifications & Licences</h3>
-                <ul>
-                    <li>SIRA Licensed Security Supervisor</li>
-                    <li>First Aid & Emergency Response</li>
-                    <li>Occupational HSE Compliance</li>
-                    <li>Ground Driving & Equipment Operations</li>
-                    <li>UAE Valid Driving License</li>
-                </ul>
-            </div>
-
-            <div class="sidebar-section">
-                <h3>Technical Skills</h3>
-                <p>Ground Equipment Operation, Fleet & Field Operations, Asset Management, Loss Prevention, Emergency Response, Logistics Tracking, Incident Reporting.</p>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT AREA -->
-        <main>
-            <header>
-                <h1>Monowar Hossain</h1>
-                <h2>Logistics & Operations Specialist</h2>
-            </header>
-
-            <!-- COVER LETTER SECTION -->
-            <section>
-                <h4>Professional Cover Letter</h4>
-                <div class="cover-letter-box">
-                    <p><strong>Dear Hiring Manager,</strong></p>
-                    <p>With over 12 years of hands-on operational and logistics experience across the UAE and Jordan, I am writing to express my strong interest in progressive operations and field supervision opportunities. Throughout my career spanning G4S/Dubai Municipality, Amazon Dubai, and major hospitality leaders, I have cultivated a robust expertise in ground equipment operation, field safety compliance, and high-volume facility workflow management.</p>
-                    <p>My background equips me with a unique blend of incident response capabilities, strict HSE execution, and multi-cultural team leadership. I am confident that my dedication, crisis management skills, and commitment to operational efficiency will bring immediate value to your organization.</p>
-                    <p>Thank you for considering my profile. I look forward to discussing how my experience aligns with your operational goals.</p>
-                    <p>Sincerely,<br><strong>Monowar Hossain</strong></p>
-                </div>
-            </section>
-
-            <!-- PROFESSIONAL PROFILE -->
-            <section>
-                <h4>Professional Profile</h4>
-                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-                    Dedicated Logistics and Operations Specialist with over 12 years of hands-on experience in the United Arab Emirates and Jordan. Proven track record in ground equipment operation, field patrol, high-volume facility security, and team management across aviation, municipal infrastructure, and global retail operations. Adept at maintaining strict compliance with HSE regulations, optimizing workflow safety, and managing multi-cultural teams in fast-paced operational environments.
-                </p>
-            </section>
-
-            <!-- WORK EXPERIENCE -->
-            <section>
-                <h4>Work Experience</h4>
-                
-                <div class="job">
-                    <div class="job-title">Field Patroller & Ground Inspector</div>
-                    <div class="company-date">G4S Securicor / Dubai Municipality - Dubai, UAE | 2021–Present</div>
-                    <ul>
-                        <li>Execute comprehensive ground inspections and field surveillance across designated Dubai Municipality zones.</li>
-                        <li>Inspect electrical distribution cabinets, municipal infrastructure assets, and utility access points for safety compliance.</li>
-                        <li>Respond swiftly to field incidents, roadside emergencies, and municipal reporting requests using official protocol vehicles.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-title">Security Supervisor & Operations Lead</div>
-                    <div class="company-date">Amazon Dubai - Dubai, UAE | 2018–2021</div>
-                    <ul>
-                        <li>Supervised security and operational workflow within major Amazon fulfillment and logistics hubs.</li>
-                        <li>Managed loss prevention, access control, and shift assignments for a team of security officers.</li>
-                        <li>Enforced health, safety, and environmental (HSE) guidelines across facility loading docks and active inventory floors.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-title">Operations Team Leader</div>
-                    <div class="company-date">Hilton & Mövenpick Hotels - Dubai, UAE | 2014–2018</div>
-                    <ul>
-                        <li>Led front-line operational and guest-support teams in 5-star international hotel chains.</li>
-                        <li>Coordinated logistics for daily service operations, vehicle valeting, and safe movement of goods and guest assets.</li>
-                        <li>Maintained high service standards aligned with European and international luxury hospitality frameworks.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-title">Site Operations Supervisor</div>
-                    <div class="company-date">Al-Jazeera Engineering & Construction - Jordan/UAE | 2011–2014</div>
-                    <ul>
-                        <li>Monitored daily site safety, heavy machinery logistics, and operational personnel on construction sites.</li>
-                        <li>Supervised ground equipment placement and material handling protocols.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- EDUCATION -->
-            <section>
-                <h4>Education & Training</h4>
-                <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 5px 0;">• Secondary School Certificate / Vocational Training — Completed</p>
-                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">• Logistics & Heavy Operations Safety Training — Completed</p>
-            </section>
-        </main>
-    </div>
-
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            if (currentTheme === 'light') {
-                body.setAttribute('data-theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-            }
-        }
-    </script>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#">MONOWAR<span>.</span></a>
+<nav class="navlinks" id="navlinks">
+<a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+<button class="theme" id="themeBtn" type="button">☾ Theme</button>
+</nav>
+<button class="menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+</div></header>
+<main>
+<div class="container">
+<section class="hero" id="profile">
+<div>
+<div class="eyebrow">Security · Operations · Field Services</div>
+<h1>Monowar<br>Hossain</h1>
+<h2>Security &amp; Operations Professional · Dubai, UAE</h2>
+<p>Experienced operations and security professional with a career spanning the UAE and Jordan, including continuous employment with G4S Secure Solutions since 2011 and assignments across major client environments.</p>
+<div class="hero-actions"><a class="btn primary" href="#contact">Contact Monowar</a><button class="btn outline" id="pdfBtn" type="button">Download CV / PDF</button></div>
+</div>
+<img class="avatar" src="https://raw.githubusercontent.com/monowarhkhan/portfolio/main/assets/monowar-portrait.jpg" alt="Monowar Hossain portrait">
+</section>
+<div class="stats">
+<div class="stat"><b>20+ Years</b><span>Career experience</span></div>
+<div class="stat"><b>2011–Now</b><span>G4S employment</span></div>
+<div class="stat"><b>UAE · Jordan</b><span>Regional experience</span></div>
+</div>
+<section id="experience">
+<div class="section-title"><div><small>01 / Career record</small><h2>Professional Experience</h2></div><p>Employer and client assignments are shown separately to keep the employment history clear.</p></div>
+<div class="timeline">
+<div class="card intro"><b>Career overview</b><p>G4S Secure Solutions has been the employer and UAE sponsoring company since 2011. The roles below represent client assignments delivered under G4S, not separate employers.</p><p>Earlier experience includes site operations supervision in Jordan.</p></div>
+<div class="timeline-list">
+<article class="job employer"><div class="date">2011 – Present</div><h3>G4S Secure Solutions</h3><div class="place">UAE · Employer &amp; Sponsoring Company</div><p>Continuous employment with G4S Secure Solutions since 2011.</p></article>
+<article class="job"><div class="date">2023 – Present · Current Assignment</div><h3>Municipal Patroller</h3><div class="place">Client: Dubai Municipality · Dubai, UAE</div><ul><li>Carry out municipal field patrols and ground inspections across assigned areas.</li><li>Monitor municipal infrastructure and report safety, maintenance and operational concerns.</li><li>Respond to field incidents and support municipal operations under client procedures.</li></ul></article>
+<article class="job"><div class="date">2021 – 2023</div><h3>Security Operations Lead</h3><div class="place">Client: Amazon · UAE</div><ul><li>Led daily security operations in a high-volume logistics and warehouse environment.</li><li>Supported access control, loss prevention, incident response and team coordination.</li><li>Worked with site stakeholders to maintain security and HSE standards.</li></ul></article>
+<article class="job"><div class="date">2020 – 2021</div><h3>Security Operations</h3><div class="place">Client: Burj Khalifa · Dubai, UAE</div><ul><li>Supported security operations in a major landmark and high-traffic visitor environment.</li><li>Maintained visitor service, observation, incident reporting and site safety awareness.</li></ul></article>
+<article class="job"><div class="date">2015 – 2020</div><h3>Security Operations</h3><div class="place">Client: UAE Exchange · UAE</div><ul><li>Delivered security operations in a foreign-exchange and financial-services branch environment.</li><li>Maintained vigilance, customer-facing professionalism and site security procedures.</li></ul></article>
+<article class="job"><div class="date">2013 – 2015</div><h3>Retail Security Operations</h3><div class="place">Client: Spinneys Fine Fare Food · UAE</div><ul><li>Supported retail premises security, customer assistance and loss-prevention activities.</li><li>Monitored premises and escalated incidents according to site procedures.</li></ul></article>
+<article class="job"><div class="date">2011 – 2013</div><h3>Retail Security Operations</h3><div class="place">Client: MS Alshaya · UAE</div><ul><li>Provided retail security support, access awareness and customer-facing assistance.</li><li>Helped maintain a safe shopping environment and followed client procedures.</li></ul></article>
+<article class="job"><div class="date">2004 – 2010</div><h3>Site Operations Supervisor</h3><div class="place">Al-Jazeera Engineering &amp; Construction · Jordan</div><ul><li>Supervised site operations, workforce coordination and daily construction activities.</li><li>Monitored site safety, heavy-equipment logistics and material-handling procedures.</li></ul></article>
+</div></div>
+</section>
+<section id="skills">
+<div class="section-title"><div><small>02 / Operational capabilities</small><h2>Core Skills</h2></div></div>
+<div class="card"><div class="chips">
+<span class="chip">Ground Equipment Operation</span><span class="chip">Fleet &amp; Field Operations</span><span class="chip">Asset Management</span><span class="chip">HSE &amp; Safety Compliance</span><span class="chip">Loss Prevention</span><span class="chip">Emergency Response</span><span class="chip">Incident Reporting</span><span class="chip">Logistics Tracking</span><span class="chip">CCTV &amp; Surveillance</span><span class="chip">Customer Service</span><span class="chip">Multitasking</span><span class="chip">Microsoft Office</span>
+</div></div>
+</section>
+<section id="credentials">
+<div class="section-title"><div><small>03 / Professional profile</small><h2>Credentials &amp; Education</h2></div></div>
+<div class="grid2">
+<div class="card"><h3>Certifications &amp; Licence</h3>
+<div class="check"><span class="tick">✓</span><span>SIRA Certified Security Personnel</span></div>
+<div class="check"><span class="tick">✓</span><span>First Aid &amp; Emergency Response</span></div>
+<div class="check"><span class="tick">✓</span><span>Ground Driving &amp; Equipment Operations</span></div>
+<div class="check"><span class="tick">✓</span><span>UAE Valid Driving Licence</span></div>
+<h3>Education</h3><p><b>Secondary School Certification</b> · Passed</p></div>
+<div class="card"><h3>Languages</h3>
+<div class="language"><b>English</b><span class="level">Writing · Reading · Speaking</span></div>
+<div class="language"><b>Arabic</b><span class="level">Speaking</span></div>
+<div class="language"><b>Hindi</b><span class="level">Speaking</span></div>
+<div class="language"><b>Urdu</b><span class="level">Speaking</span></div>
+<div class="language"><b>Sinhalese</b><span class="level">Speaking</span></div>
+<div class="language"><b>Bengali</b><span class="level">Native</span></div>
+</div></div>
+</section>
+<section id="contact">
+<div class="section-title"><div><small>04 / Connect</small><h2>Contact</h2></div><p>Based in Dubai, United Arab Emirates. Open to opportunities in logistics, operations and security.</p></div>
+<div class="contact-grid">
+<a class="contact-item" href="tel:+971522336150"><small>Mobile</small><b>+971 52 233 6150</b></a>
+<a class="contact-item" href="mailto:hmonowar668@gmail.com"><small>Email</small><b>hmonowar668@gmail.com</b></a>
+<a class="contact-item" href="https://linkedin.com/in/hmonowar" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/hmonowar</b></a>
+<a class="contact-item" href="https://wa.me/971522336150" target="_blank" rel="noopener"><small>WhatsApp</small><b>Message on WhatsApp</b></a>
+</div>
+</section>
+<footer>© <span id="year"></span> Monowar Hossain · Professional Portfolio</footer>
+</div>
+</main>
+<script>
+const root=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'});
+const menu=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
